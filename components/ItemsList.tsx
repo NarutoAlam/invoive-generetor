@@ -2,28 +2,12 @@ import React from 'react'
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
 import { Button } from './ui/button'
 import { Plus } from 'lucide-react'
-import { describe } from 'node:test'
 import InovoiceItem from './invoice-item'
+import { useInvoice } from '@/context/invoice-context'
 
-export const items = [
-  {
-    id: '1',
-    description: 'Website Design',
-    quantity: 1,
-    rate: 500,
-    amount: 500
-  },
-  {
-    id: '2',
-    description: 'Hosting (12 months)',
-    quantity: 1,
-    rate: 120,
-    amount: 120
-  }
-]
 const ItemsList = () => {
 
-  const addItem = () => {}
+  const {invoice, addItem} = useInvoice();
 
   return (
     <Card>
@@ -35,12 +19,12 @@ const ItemsList = () => {
         </Button>
       </CardHeader>
       <CardContent className='space-y-4'>
-        {items.map((item, index) => (
+        {invoice.items.map((item, index) => (
           <InovoiceItem 
             key={item.id}
             item={item}
             index={index}
-            canRemove={items.length > 1}
+            canRemove={invoice.items.length > 1}
           />
         ))}
       </CardContent>
